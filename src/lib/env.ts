@@ -1,0 +1,32 @@
+import "server-only";
+import { randomBytes } from "node:crypto";
+
+const isProd = process.env.NODE_ENV === "production";
+
+function devSessionSecret(): string {
+  const g = globalThis as typeof globalThis & { __devSessionSecret?: string };
+  if (!g.__devSessionSecret) {
+    g.__devSessionSecret = randomBytes(48).toString("base64url");
+    console.warn(
+      "[env] SESSION_SECRET is not set. Using a temporary secret for this dev process; admin sessions reset on restart.",
+    );
+  }
+  return g.__devSessionSecret;
+}
+
+function sessionSecret(): string {
+  const value = process.env.SESSION_SECRET?.trim();
+  if (value && value.length >= 32) return value;
+  if (isProd) throw new Error("SESSION_SECRET must be set (32+ characters) in production.");
+  return devSessionSecret();
+}
+
+export const env = {
+  get mongoUri(): string {
+    // Local default is not a secret; real deployments set MONGODB_URI.
+    return process.env.MONGODB_URI?.trim() || "mongodb://127.0.0.1:27017/genz_academy";
+  },
+  get sessionSecret(): string {
+    return sessionSecret();
+  },
+};
