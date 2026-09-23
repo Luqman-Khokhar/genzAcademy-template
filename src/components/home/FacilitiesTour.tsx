@@ -1,0 +1,204 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { cn } from "@/lib/cn";
+
+interface Facility {
+  title: string;
+  sub: string;
+  heading: string;
+  text: string;
+  points: string[];
+  icon: IconName;
+  /** Tailwind classes per facility theme. */
+  theme: { panel: string; heading: string; check: string; ring1: string; ring2: string; badge: string; dot1: string; dot2: string };
+  link?: { href: string; label: string };
+}
+
+const FACILITIES: Facility[] = [
+  {
+    title: "Computer labs", sub: "Air-conditioned, one system each", heading: "Modern computer labs",
+    text: "Air-conditioned labs where every student has their own system for the whole class.",
+    points: ["One student, one system", "Course software pre-installed", "[XX] systems across [X] labs"],
+    icon: "monitor",
+    theme: { panel: "bg-brand-100", heading: "text-brand", check: "text-brand", ring1: "border-brand/15", ring2: "border-brand/25", badge: "bg-brand text-white", dot1: "bg-sun", dot2: "bg-accent-300" },
+  },
+  {
+    title: "High-speed internet", sub: "Fast Wi-Fi across campus", heading: "High-speed internet",
+    text: "Fast, reliable Wi-Fi across the campus, so research, downloads and online tools never slow a class down.",
+    points: ["Wi-Fi in every lab", "Online tools and platforms", "Practice freelancing platforms live"],
+    icon: "wifi",
+    theme: { panel: "bg-sky-100", heading: "text-sky-700", check: "text-sky", ring1: "border-sky/20", ring2: "border-sky/30", badge: "bg-sky text-white", dot1: "bg-sun", dot2: "bg-accent-300" },
+  },
+  {
+    title: "Backup power", sub: "UPS and generator", heading: "Backup power",
+    text: "UPS and generator backup keep every system running, so load-shedding never cuts a lesson short.",
+    points: ["UPS on every system", "Generator backup", "No unsaved work lost"],
+    icon: "bolt",
+    theme: { panel: "bg-sun-100", heading: "text-sun-700", check: "text-sun-600", ring1: "border-sun/40", ring2: "border-sun/60", badge: "bg-sun text-sun-ink", dot1: "bg-brand", dot2: "bg-accent-300" },
+  },
+  {
+    title: "Qualified teachers", sub: "Industry experienced", heading: "Qualified teachers",
+    text: "Instructors with real industry and freelancing experience, teaching small batches so nobody gets left behind.",
+    points: ["Industry experience", "Personal attention in small batches", "Help with projects after class"],
+    icon: "users",
+    theme: { panel: "bg-accent-100", heading: "text-accent-700", check: "text-accent", ring1: "border-accent/20", ring2: "border-accent/35", badge: "bg-accent text-white", dot1: "bg-sun", dot2: "bg-brand" },
+  },
+  {
+    title: "Comfortable campus", sub: "Clean and safe", heading: "Comfortable campus",
+    text: "Clean, calm classrooms in a safe environment that parents can trust and students enjoy.",
+    points: ["Clean, quiet classrooms", "Safe environment", "Easy to reach"],
+    icon: "building",
+    theme: { panel: "bg-leaf-100", heading: "text-leaf-700", check: "text-leaf", ring1: "border-leaf/20", ring2: "border-leaf/35", badge: "bg-leaf text-white", dot1: "bg-sun", dot2: "bg-accent-300" },
+  },
+  {
+    title: "Verifiable diplomas", sub: "QR-verified online", heading: "Verifiable diplomas",
+    text: "Every diploma carries the student ID and a QR code, so anyone can confirm it is genuine in seconds.",
+    points: ["Check online by student ID", "QR code on every diploma", "Print or download anytime"],
+    icon: "medal",
+    theme: { panel: "bg-plum-100", heading: "text-plum-700", check: "text-plum", ring1: "border-plum/20", ring2: "border-plum/35", badge: "bg-plum text-white", dot1: "bg-sun", dot2: "bg-sky" },
+    link: { href: "/diploma", label: "Open the diploma portal" },
+  },
+];
+
+const INTERVAL_MS = 5000;
+
+/** Auto-advancing tabbed tour of the campus. Pauses on hover and focus. */
+export function FacilitiesTour() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setActive((i) => (i + 1) % FACILITIES.length), INTERVAL_MS);
+    return () => clearTimeout(t);
+  }, [active, paused, cycle]);
+
+  const select = useCallback((i: number, focus = false) => {
+    setActive(i);
+    setCycle((c) => c + 1);
+    if (focus) tabs.current[i]?.focus();
+  }, []);
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const n = FACILITIES.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") select((active + 1) % n, true);
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") select((active - 1 + n) % n, true);
+    else if (e.key === "Home") select(0, true);
+    else if (e.key === "End") select(n - 1, true);
+    else return;
+    e.preventDefault();
+  };
+
+  const f = FACILITIES[active]!;
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className="reveal flex flex-wrap gap-3.5 rounded-28 border border-line bg-white p-3.5"
+    >
+      <div
+        role="tablist"
+        aria-label="Facilities"
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+        className="flex flex-[1_1_300px] flex-col gap-1.5 p-1.5"
+      >
+        {FACILITIES.map((item, i) => {
+          const on = i === active;
+          return (
+            <button
+              key={item.title}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`fac-tab-${i}`}
+              aria-selected={on}
+              aria-controls="fac-panel"
+              tabIndex={on ? 0 : -1}
+              onClick={() => select(i)}
+              className={cn(
+                "relative flex w-full items-center gap-3.5 rounded-16 border-0 px-4.5 pt-4 pb-5 text-left transition-colors duration-300",
+                on ? "bg-brand text-white" : "bg-transparent text-ink hover:bg-brand-50",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-9.5 flex-none items-center justify-center rounded-10 text-13 font-extrabold transition-colors duration-300",
+                  on ? "bg-sun text-sun-ink" : "bg-brand-100 text-brand",
+                )}
+              >
+                0{i + 1}
+              </span>
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="text-base font-extrabold">{item.title}</span>
+                <span className={cn("text-13", on ? "text-lilac-300" : "text-muted")}>{item.sub}</span>
+              </span>
+              {on && (
+                <span aria-hidden="true" className="absolute inset-x-4.5 bottom-2 h-0.75 overflow-hidden rounded-full bg-brand-500">
+                  <span
+                    key={`${active}-${cycle}`}
+                    className="motion-tour-bar block h-full rounded-full bg-sun"
+                    style={{ animationPlayState: paused ? "paused" : "running" }}
+                  />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        role="tabpanel"
+        id="fac-panel"
+        aria-labelledby={`fac-tab-${active}`}
+        className="flex min-w-0 flex-[1.7_1_480px]"
+      >
+        <div
+          key={active}
+          className={cn("motion-tour-panel flex flex-1 flex-wrap items-center gap-8 rounded-20 p-6 sm:p-9", f.theme.panel)}
+        >
+          <div className="flex flex-[1_1_240px] flex-col gap-4">
+            <h3 className={cn("m-0 text-32 leading-tight font-extrabold", f.theme.heading)}>{f.heading}</h3>
+            <p className="m-0 text-base leading-[1.7] text-body">{f.text}</p>
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-15 font-semibold text-ink">
+              {f.points.map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <Icon name="check" size={20} strokeWidth={2.6} className={f.theme.check} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            {f.link && (
+              <Link
+                href={f.link.href}
+                className="inline-flex items-center gap-1.5 self-start py-1.5 text-15 font-bold text-plum no-underline hover:text-plum-700"
+              >
+                {f.link.label}
+                <Icon name="arrowRight" size={16} strokeWidth={2.2} />
+              </Link>
+            )}
+          </div>
+          <div aria-hidden="true" className="relative hidden h-70 flex-[1_1_220px] items-center justify-center sm:flex">
+            <span className={cn("absolute size-65 rounded-full border-2", f.theme.ring1)} />
+            <span className={cn("absolute size-47.5 rounded-full border-2", f.theme.ring2)} />
+            <span className={cn("motion-tour-icon flex size-30 items-center justify-center rounded-full", f.theme.badge)}>
+              <Icon name={f.icon} size={56} strokeWidth={1.6} />
+            </span>
+            <span className={cn("motion-tour-dot absolute top-7.5 right-10 size-4.5 rounded-full", f.theme.dot1)} />
+            <span className={cn("motion-tour-dot absolute bottom-11 left-9 size-3 rounded-full", f.theme.dot2)} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
