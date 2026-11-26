@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["mongoose", "exceljs", "pdf-lib"],
   experimental: {
     serverActions: {
-      // Diploma PDFs are capped at 10 MB; leave room for multipart overhead.
-      bodySizeLimit: "11mb",
+      // Excel sheets (max 4 MB) pass through actions; PDFs go straight to R2.
+      bodySizeLimit: "4.4mb",
     },
   },
   turbopack: {

@@ -32,6 +32,7 @@ Create `.env.local` (git-ignored):
 | `MONGODB_URI` | prod | `mongodb://127.0.0.1:27017/genz_academy` | Database |
 | `SESSION_SECRET` | prod | temporary per-process secret in dev | Signs admin session cookies (32+ chars) |
 | `NEXT_PUBLIC_SITE_URL` | prod | `http://localhost:3000` | Base URL in diploma QR codes and verify links |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | for PDF uploads | — | Cloudflare R2 bucket for diploma PDFs |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | seed only | `Administrator`, `admin@example.com`, generated | First admin account |
 
 Generate a secret: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`
@@ -69,13 +70,30 @@ src/
     actions/           server actions (auth, courses, diplomas)
     auth/              JWT session helpers
     data/              cached queries ('use cache' + cacheTag) and DTO mappers
-    diplomas/          certificate layout, Excel parsing, PDF rendering, file storage
+    diplomas/          certificate layout, Excel parsing, PDF rendering, R2 storage
     models/            Mongoose models (soft delete via deletedAt)
     validation/        Zod schemas
   store/               Redux Toolkit UI store (toasts, sidebar)
   proxy.ts             optimistic admin route guard
 scripts/seed.ts
-storage/               uploaded diploma PDFs (git-ignored)
+```
+
+### Cloudflare R2 setup
+
+Diploma PDFs upload from the browser straight to a private R2 bucket via a 5-minute signed URL, then the server verifies size and PDF signature before saving the record. Downloads stream through `/api/diplomas/[regNo]/pdf`; the bucket is never public.
+
+1. R2 → Manage API tokens → create a token with **Object Read & Write** on the bucket. Copy the Access Key ID and Secret.
+2. Bucket → Settings → CORS policy:
+
+```json
+[
+  {
+    "AllowedOrigins": ["http://localhost:3000", "https://your-domain.com"],
+    "AllowedMethods": ["PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "MaxAgeSeconds": 3600
+  }
+]
 ```
 
 ## Notes

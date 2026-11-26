@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { uploadPdfDiplomaAction } from "@/lib/actions/diplomas";
+import { requestPdfUploadAction, uploadPdfDiplomaAction } from "@/lib/actions/diplomas";
 import { DIPLOMA_PDF_MAX_BYTES } from "@/lib/constants";
 import { cn } from "@/lib/cn";
 import { useAppDispatch } from "@/store/hooks";
@@ -36,9 +36,27 @@ export function PdfUpload({ courseTitles, recent: initialRecent }: PdfUploadProp
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    if (file) fd.set("file", file);
     setFormError("");
+    if (!file) {
+      setErrors((er) => ({ ...er, file: "Attach the diploma PDF." }));
+      return;
+    }
     start(async () => {
+      // 1. Ask for a signed URL, 2. upload the file straight to storage, 3. save the record.
+      const ticket = await requestPdfUploadAction({ regNo: String(fd.get("regNo") ?? ""), size: file.size, type: file.type });
+      if (!ticket.ok) {
+        setErrors(ticket.fieldErrors ?? {});
+        setFormError(ticket.error);
+        return;
+      }
+      try {
+        const put = await fetch(ticket.data.url, { method: "PUT", body: file, headers: { "Content-Type": "application/pdf" } });
+        if (!put.ok) throw new Error(String(put.status));
+      } catch {
+        setFormError("The PDF couldn't be uploaded. Check your connection and try again.");
+        return;
+      }
+      fd.set("fileKey", ticket.data.key);
       const res = await uploadPdfDiplomaAction(fd);
       if (res.ok) {
         setErrors({});

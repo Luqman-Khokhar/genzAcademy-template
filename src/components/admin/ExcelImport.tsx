@@ -131,7 +131,7 @@ export function ExcelImport() {
             ) : (
               <>
                 <span className="text-base font-bold">{uploading ? "Reading the sheet…" : "Drop an Excel sheet here, or browse"}</span>
-                <span className="text-sm text-muted">.xlsx only, up to 5 MB and 2,000 rows</span>
+                <span className="text-sm text-muted">.xlsx only, up to 4 MB and 2,000 rows</span>
               </>
             )}
           </span>
