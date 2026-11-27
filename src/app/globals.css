@@ -162,6 +162,10 @@
 
 /* ───────────────────────── Base ───────────────────────── */
 @layer base {
+  :root {
+    /* Height of the floating site header; dark heroes slide under it by this much. */
+    --header-h: 5.5rem;
+  }
   html {
     scroll-behavior: smooth;
   }
@@ -247,6 +251,16 @@
     @apply text-accent;
   }
 
+  /* Frosted glass surface for the floating header and mobile tab bar. */
+  .glass {
+    @apply border border-white/60 bg-white/65 shadow-[0_10px_34px_-14px_var(--color-brand-400)] backdrop-blur-xl backdrop-saturate-150;
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      @apply bg-white/95;
+    }
+  }
+
   .card {
     @apply rounded-20 border border-line bg-white;
   }
@@ -284,6 +298,41 @@
   .ring-deco {
     @apply pointer-events-none absolute rounded-full border-2;
   }
+}
+
+/* ───────────────────────── Site header ─────────────────────────
+   Unlayered so these state overrides win over utility classes. */
+/* At the very top the header drops its glass and blends into the band behind it. */
+.site-header .glass {
+  transition-property: background-color, border-color, box-shadow, backdrop-filter;
+  transition-duration: 300ms;
+}
+.site-header[data-top] .glass {
+  @apply border-transparent bg-transparent shadow-none backdrop-blur-none backdrop-saturate-100;
+}
+.site-header[data-top][data-tone="dark"] {
+  .site-brand,
+  .navlink {
+    @apply text-white;
+  }
+  .site-brand .text-muted {
+    @apply text-lilac;
+  }
+  .navlink:hover,
+  .navlink[aria-current="page"] {
+    @apply text-sun;
+  }
+  .navlink::after {
+    background: var(--color-sun);
+  }
+  .btn-outline {
+    @apply border-brand-400 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand;
+  }
+}
+/* Dark heroes run under the header, so push their content down by its height. */
+.site-header[data-tone="dark"] + .site-tabbar + section,
+.site-header[data-tone="dark"] + .site-tabbar + main > section:first-child {
+  padding-top: var(--header-h);
 }
 
 /* ───────────────────────── Motion ───────────────────────── */
@@ -400,6 +449,16 @@
     animation: logoShrink linear both;
     animation-timeline: scroll(root);
     animation-range: 0 160px;
+  }
+}
+
+/* Keep page content and toasts clear of the mobile tab bar. */
+@media (width < 64rem) {
+  body:has(.site-tabbar) footer:last-of-type {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  body:has(.site-tabbar) [data-toaster] {
+    bottom: calc(6.25rem + env(safe-area-inset-bottom));
   }
 }
 

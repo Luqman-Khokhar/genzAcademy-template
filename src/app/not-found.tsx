@@ -5,7 +5,7 @@ import { CompactFooter } from "@/components/layout/SiteFooter";
 export default function NotFound() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader tone="light" />
       <main className="mx-auto flex max-w-155 flex-col items-center gap-4 px-6 py-30 text-center">
         <span className="text-6xl font-extrabold text-brand-200">404</span>
         <h1 className="m-0 text-4xl font-extrabold text-brand">Page not found</h1>

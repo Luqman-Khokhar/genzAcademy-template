@@ -23,7 +23,7 @@ export function Toaster() {
   }, [toast, dispatch]);
 
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-7 left-1/2 z-[70]">
+    <div role="status" aria-live="polite" data-toaster className="pointer-events-none fixed bottom-7 left-1/2 z-[70]">
       {toast && (
         <div
           key={toast.id}
