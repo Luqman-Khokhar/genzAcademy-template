@@ -23,10 +23,10 @@ export const site = {
   nextBatch: "[NEXT BATCH DATE]",
   established: "[YEAR]",
   stats: [
-    { value: "[XX]+", label: "Years of teaching" },
-    { value: "[X,XXX]+", label: "Students trained" },
-    { value: "[XX]", label: "Courses offered" },
-    { value: "[XX]", label: "Computer systems in labs" },
+    { value: 10, suffix: "+", label: "Years of teaching" },
+    { value: 5000, suffix: "+", label: "Students trained" },
+    { value: 24, suffix: "", label: "Courses offered" },
+    { value: 32, suffix: "", label: "Computer systems in labs" },
   ],
   timings: [
     { days: "Monday – Saturday", hours: "[9:00 am – 8:00 pm]" },

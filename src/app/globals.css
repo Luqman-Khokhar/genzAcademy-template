@@ -391,40 +391,22 @@
   100% { background-position: -100% 0; }
 }
 
-/* Hero: masked word slide-up, drifting glows, logo ripple and scroll cue. */
-@keyframes wordUp {
-  from { transform: translateY(110%); opacity: 0; }
-  to { transform: none; opacity: 1; }
+/* Brand scrim over the hero photos; keeps the copy side legible. */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-brand) 55%, transparent) 0%,
+    color-mix(in oklab, var(--color-brand) 88%, transparent) 55%,
+    var(--color-brand) 100%
+  );
 }
-@keyframes glowDrift {
-  50% { translate: 40px -30px; scale: 1.15; }
+@media (width >= 64rem) {
+  .hero-scrim {
+    background:
+      linear-gradient(90deg, var(--color-brand) 0%, color-mix(in oklab, var(--color-brand) 82%, transparent) 38%, color-mix(in oklab, var(--color-brand) 25%, transparent) 100%),
+      linear-gradient(180deg, transparent 60%, var(--color-brand) 100%);
+  }
 }
-@keyframes ripple {
-  from { transform: scale(1); opacity: 0.6; }
-  to { transform: scale(1.35); opacity: 0; }
-}
-@keyframes cue {
-  50% { translate: 0 6px; }
-}
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  /* Room for descenders and the italic overhang inside the clip. */
-  padding: 0 0.08em 0.12em 0;
-  margin-bottom: -0.12em;
-}
-.word-in { animation: wordUp 0.8s var(--ease-out-soft) both; }
-.hero-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.55;
-  pointer-events: none;
-  animation: glowDrift 14s ease-in-out infinite;
-}
-.hero-ripple { animation: ripple 2.8s var(--ease-out-soft) infinite; }
-.hero-cue svg { animation: cue 1.6s ease-in-out infinite; }
 
 .motion-float { animation: floaty 4s ease-in-out infinite alternate; }
 .motion-ring { animation: ringSpin 60s linear infinite; border-style: dashed; }

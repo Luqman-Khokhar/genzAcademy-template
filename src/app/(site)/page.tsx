@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Hero } from "@/components/home/Hero";
-import { Highlights } from "@/components/home/Highlights";
 import { CoursesSection } from "@/components/home/CoursesSection";
 import { About } from "@/components/home/About";
 import { FacilitiesSection } from "@/components/home/FacilitiesSection";
@@ -16,7 +15,6 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <Hero />
-        <Highlights />
         <Suspense fallback={<CourseGridSkeleton className="mx-auto max-w-310 px-6 pt-30 pb-10" />}>
           <CoursesSection />
         </Suspense>
