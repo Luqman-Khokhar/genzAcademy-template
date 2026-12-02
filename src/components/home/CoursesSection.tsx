@@ -12,10 +12,16 @@ export async function CoursesSection() {
         courses={courses}
         header={
           <div className="reveal flex max-w-155 flex-col gap-3.5">
-            <span className="eyebrow text-accent">Courses</span>
-            <h2 className="m-0 text-[clamp(2.125rem,3.6vw,2.75rem)] leading-tight font-extrabold tracking-[-0.015em] text-brand">
+            <span className="eyebrow text-accent">
+              <span aria-hidden="true" className="h-px w-8 bg-accent" />
+              Courses
+            </span>
+            <h2 className="m-0 text-[clamp(2.125rem,3.6vw,2.75rem)] leading-tight font-extrabold tracking-[-0.02em] text-brand">
               Pick a path, finish with a diploma
             </h2>
+            <p className="m-0 text-17 leading-relaxed text-muted">
+              Diplomas, professional skills and short courses, all taught hands-on in our own labs.
+            </p>
           </div>
         }
       />
