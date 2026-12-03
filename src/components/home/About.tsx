@@ -1,65 +1,89 @@
-import { Icon, type IconName } from "@/components/ui/Icon";
+import Image from "next/image";
+import { Icon } from "@/components/ui/Icon";
 import { site } from "@/lib/site";
 
-const VALUES: { title: string; text: string; icon: IconName; tone: string }[] = [
-  { title: "Learn by doing", text: "Every class happens at a computer, with assignments and projects instead of only theory.", icon: "terminal", tone: "bg-brand-100 text-brand" },
-  { title: "Small batches", text: "Fewer students per class, so teachers can help each one personally.", icon: "users", tone: "bg-sky-100 text-sky" },
-  { title: "Career-focused", text: "Skills chosen for jobs and freelancing, so students leave ready to earn.", icon: "briefcase", tone: "bg-accent-100 text-accent" },
-  { title: "Flexible timings", text: "Morning and evening batches that fit around school, college or work.", icon: "clock", tone: "bg-leaf-100 text-leaf" },
-];
+const VALUES = [
+  { title: "Learn by doing", text: "Every class happens at a computer, with projects instead of only theory." },
+  { title: "Small batches", text: "Fewer students per class, so teachers can help each one personally." },
+  { title: "Career-focused", text: "Skills chosen for jobs and freelancing, so students leave ready to earn." },
+  { title: "Flexible timings", text: "Morning and evening batches around school, college or work." },
+] as const;
 
+const years = site.stats[0];
+
+function FounderPortrait({ founder }: { founder: (typeof site.founders)[number] }) {
+  return (
+    <figure className="m-0 flex flex-col items-center gap-4 text-center">
+      <div className="relative size-40 overflow-hidden rounded-full border border-white/15 bg-subtle/35 sm:size-48 lg:size-52">
+        {founder.image ? (
+          <Image src={founder.image} alt={founder.name} fill sizes="208px" className="object-cover" />
+        ) : (
+          <span className="flex size-full items-center justify-center text-white/45">
+            <Icon name="user" size={56} strokeWidth={1.4} label="Photo coming soon" />
+          </span>
+        )}
+      </div>
+      <figcaption className="flex flex-col gap-1">
+        <span className="text-17 font-extrabold">{founder.name}</span>
+        <span className="text-13 font-semibold tracking-[0.06em] text-lilac-400 uppercase">{founder.role}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Full-screen about band. As it scrolls in, the panel opens from an inset rounded card to full bleed and
+ * the content rises in; as it scrolls out, both reverse (see `.inout-*` in globals.css).
+ */
 export function About() {
   return (
-    <section id="about" className="mx-auto flex max-w-310 flex-wrap items-stretch gap-14 px-6 pt-25 pb-10">
-      <div className="reveal flex flex-[1_1_420px] flex-col gap-5.5">
-        <span className="eyebrow text-accent">
-          <span aria-hidden="true" className="h-0.5 w-7 rounded-full bg-accent" />
-          About us
-        </span>
-        <h2 className="m-0 text-[clamp(2.125rem,3.6vw,2.875rem)] leading-tight font-extrabold tracking-[-0.015em] text-brand">
-          A computer college built around <span className="italic-accent text-sky">real skills</span>
-        </h2>
-        <p className="m-0 text-17 leading-[1.75] text-body">
-          GenZ Academy trains students in the skills employers and freelancers actually use. Classes are
-          hands-on from day one, batches stay small, and every course ends with a diploma students can verify online.
-        </p>
-        <div className="relative mt-auto flex flex-col gap-4.5 overflow-hidden rounded-22 bg-brand px-8 py-7.5 text-white">
-          <div aria-hidden="true" className="ring-deco -top-22 -right-17 size-55 border-brand-600" />
-          <div aria-hidden="true" className="ring-deco -top-10 -right-5 size-32 border-brand-600" />
-          <span className="eyebrow relative text-13 text-sun">Our mission</span>
-          <p className="relative m-0 font-display text-2xl leading-snug font-medium italic">
-            To make practical, quality computer education affordable for every student in our community.
-          </p>
-          <div className="relative flex flex-wrap gap-x-7 gap-y-3 border-t border-brand-500 pt-4.5 text-sm text-lilac">
-            <span className="inline-flex items-center gap-2">
-              <Icon name="calendar" className="text-sun" />
-              Established {site.established}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Icon name="pin" className="text-sun" />
-              {site.city}, Pakistan
-            </span>
+    <section id="about" aria-labelledby="about-h" className="inout-scope relative">
+      <div className="inout-panel flex min-h-svh items-center bg-brand py-24 text-white lg:py-28">
+        <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-16 px-6 lg:gap-20">
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <div className="parallax flex items-start justify-center gap-6 [--parallax:24px] sm:gap-10 lg:justify-start">
+              {site.founders.map((founder, i) => (
+                <FounderPortrait key={i} founder={founder} />
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-6">
+              <span className="eyebrow text-sun">
+                <span aria-hidden="true" className="h-px w-8 bg-sun" />
+                About us
+              </span>
+              <h2 id="about-h" className="m-0 text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em]">
+                Built by teachers, for students who want <span className="italic-accent font-medium text-sun">real skills.</span>
+              </h2>
+              <blockquote className="m-0 border-l-2 border-sun pl-5 font-display text-[clamp(1.125rem,1.6vw,1.375rem)] leading-relaxed text-lilac italic">
+                We started GenZ so that students in {site.city} could learn the same practical computer skills as
+                anywhere else: at a real computer, in small classes, with teachers who know each of them by name.
+              </blockquote>
+              <p className="m-0 text-15 leading-relaxed text-lilac-400">
+                {years.value}
+                {years.suffix} years of teaching · {site.city}, Pakistan
+              </p>
+            </div>
           </div>
+
+          <ol className="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((v, i) => (
+              <li key={v.title} className="group relative border-t border-white/12 py-5">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-sun transition-transform duration-500 ease-out-soft group-hover:scale-x-100"
+                />
+                <div className="flex items-baseline gap-3">
+                  <span className="text-13 font-bold text-sun tabular-nums">0{i + 1}</span>
+                  <h3 className="m-0 text-17 font-extrabold transition-transform duration-300 ease-out-soft group-hover:translate-x-1">
+                    {v.title}
+                  </h3>
+                </div>
+                <p className="m-0 mt-2 pl-7 text-15 leading-relaxed text-lilac-400">{v.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-      <div className="grid flex-[1.35_1_520px] grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4.5">
-        {VALUES.map((v, i) => (
-          <div
-            key={v.title}
-            className="group reveal card relative flex flex-col gap-3.5 p-7 transition-[transform,border-color] duration-300 ease-out-soft hover:-translate-y-1 hover:border-brand"
-          >
-            <span aria-hidden="true" className="absolute top-4.5 right-6 text-44 leading-none font-extrabold text-ghost">
-              0{i + 1}
-            </span>
-            <span
-              className={`flex size-13 items-center justify-center rounded-14 transition-colors duration-300 group-hover:bg-brand group-hover:text-white ${v.tone}`}
-            >
-              <Icon name={v.icon} size={26} strokeWidth={1.8} />
-            </span>
-            <h3 className="m-0 text-19 font-extrabold">{v.title}</h3>
-            <p className="m-0 text-15 leading-relaxed text-muted">{v.text}</p>
-          </div>
-        ))}
       </div>
     </section>
   );

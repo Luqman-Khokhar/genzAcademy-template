@@ -22,6 +22,11 @@ export const site = {
   // Placeholders from the design — replace with real values.
   nextBatch: "[NEXT BATCH DATE]",
   established: "[YEAR]",
+  // Founder photos go in public/founders/; set `image` once they arrive.
+  founders: [
+    { name: "[Founder name]", role: "Co-founder", image: null },
+    { name: "[Founder name]", role: "Co-founder", image: null },
+  ] as { name: string; role: string; image: string | null }[],
   stats: [
     { value: 10, suffix: "+", label: "Years of teaching" },
     { value: 5000, suffix: "+", label: "Students trained" },
