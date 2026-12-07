@@ -261,6 +261,14 @@
     }
   }
 
+  /* Sticker style: ink outline + hard offset shadow; `-press` adds lift on hover and press-down on click. */
+  .brutal {
+    @apply border-2 border-ink shadow-[5px_5px_0_var(--color-ink)];
+  }
+  .brutal-press {
+    @apply transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-ink)] active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+
   .card {
     @apply rounded-20 border border-line bg-white;
   }
