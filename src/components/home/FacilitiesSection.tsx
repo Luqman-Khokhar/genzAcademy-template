@@ -1,23 +1,34 @@
 import { FacilitiesTour } from "@/components/home/FacilitiesTour";
 
+/** Full-screen facilities band in the sticker style; opens in and closes out with scroll. */
 export function FacilitiesSection() {
   return (
-    <section id="facilities" className="mx-auto flex max-w-310 flex-col gap-9 px-6 pt-25 pb-10">
-      <div className="reveal flex flex-wrap items-end justify-between gap-5">
-        <div className="flex max-w-155 flex-col gap-3.5">
-          <span className="eyebrow text-accent">
-            <span aria-hidden="true" className="h-0.5 w-7 rounded-full bg-accent" />
-            Facilities
-          </span>
-          <h2 className="m-0 text-[clamp(2.125rem,3.6vw,2.875rem)] leading-tight font-extrabold tracking-[-0.015em] text-brand">
-            Take a tour of <span className="italic-accent text-sky">the campus</span>
-          </h2>
+    <section id="facilities" aria-labelledby="facilities-h" className="inout-scope relative">
+      <div className="inout-panel dot-grid flex min-h-svh items-center bg-mint py-24 text-ink lg:py-28">
+        <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-10 px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="flex max-w-170 flex-col gap-5">
+              <span className="brutal self-start -rotate-2 rounded-full bg-white px-4 py-1.5 text-13 font-extrabold tracking-[0.08em] uppercase">
+                ✦ Facilities
+              </span>
+              <h2
+                id="facilities-h"
+                className="m-0 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-0.035em]"
+              >
+                Take a tour of{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  <span aria-hidden="true" className="brutal absolute inset-x-[-0.15em] inset-y-[0.06em] -rotate-2 rounded-10 bg-white" />
+                  <span className="relative">the campus.</span>
+                </span>
+              </h2>
+            </div>
+            <p className="m-0 max-w-95 text-17 leading-[1.65] font-medium text-ink/80">
+              Everything here is built so you can focus on one thing: actually learning the skill.
+            </p>
+          </div>
+          <FacilitiesTour />
         </div>
-        <p className="m-0 max-w-95 text-base leading-[1.65] text-muted">
-          Everything here is built so you can focus on one thing: learning properly.
-        </p>
       </div>
-      <FacilitiesTour />
     </section>
   );
 }
