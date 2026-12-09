@@ -30,7 +30,7 @@ function MapArt() {
 /** Full-screen "visit us" band in the sticker style; opens in and closes out with scroll. */
 export function Location() {
   return (
-    <section id="location" aria-labelledby="location-h" className="inout-scope relative">
+    <section id="location" aria-labelledby="location-h" data-inout="enter" className="inout-scope relative">
       <div className="inout-panel dot-grid flex min-h-svh items-center bg-lilac py-24 text-ink lg:py-28">
         <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-12 px-6">
           <div className="flex flex-col items-center gap-5 text-center">

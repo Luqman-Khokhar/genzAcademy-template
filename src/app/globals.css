@@ -499,6 +499,21 @@
   }
   .inout-panel { animation-name: inoutPanel; }
   .inout-content { animation-name: inoutContent; }
+  /* Last band before the footer: open in, then stay open (no light gap above the footer). */
+  @keyframes inoutPanelIn {
+    from { clip-path: inset(10% 6% round 48px); }
+    to { clip-path: inset(0 0 round 0); }
+  }
+  @keyframes inoutContentIn {
+    from { opacity: 0; translate: 0 120px; scale: 0.95; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  .inout-scope[data-inout="enter"] .inout-panel,
+  .inout-scope[data-inout="enter"] .inout-content {
+    animation-range: cover 0% cover 42%;
+  }
+  .inout-scope[data-inout="enter"] .inout-panel { animation-name: inoutPanelIn; }
+  .inout-scope[data-inout="enter"] .inout-content { animation-name: inoutContentIn; }
   .reveal {
     animation: reveal linear both;
     animation-timeline: view();
