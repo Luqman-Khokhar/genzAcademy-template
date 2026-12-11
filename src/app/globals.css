@@ -425,6 +425,10 @@
   background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 16%, transparent) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
+.dot-grid-light {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-lilac) 22%, transparent) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
 
 .motion-float { animation: floaty 4s ease-in-out infinite alternate; }
 .motion-ring { animation: ringSpin 60s linear infinite; border-style: dashed; }
