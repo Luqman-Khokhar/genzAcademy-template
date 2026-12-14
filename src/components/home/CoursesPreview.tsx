@@ -16,7 +16,7 @@ export function CoursesPreview({ courses, header }: { courses: CourseDTO[]; head
     <>
       <div className="flex flex-wrap items-end justify-between gap-6">
         {header}
-        <CategoryFilter value={filter} onChange={setFilter} allLabel="All courses" label="Filter courses" />
+        <CategoryFilter value={filter} onChange={setFilter} allLabel="All courses" label="Filter courses" variant="sticker" />
       </div>
       {shown.length > 0 ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-6">
@@ -30,7 +30,7 @@ export function CoursesPreview({ courses, header }: { courses: CourseDTO[]; head
           ))}
         </div>
       ) : (
-        <p className="m-0 rounded-20 border border-line bg-white p-10 text-center text-muted">
+        <p className="brutal m-0 rounded-20 bg-white p-10 text-center font-semibold text-ink">
           No courses in this category yet. Ask us on WhatsApp — we may be starting one soon.
         </p>
       )}

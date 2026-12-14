@@ -11,7 +11,7 @@ interface CategoryFilterProps {
   onChange: (value: CategoryValue) => void;
   /** Shows a count badge per option (catalogue style). */
   counts?: Record<CategoryValue, number>;
-  variant?: "segmented" | "pills";
+  variant?: "segmented" | "pills" | "sticker";
   allLabel?: string;
   label?: string;
 }
@@ -25,6 +25,7 @@ export function CategoryFilter({
   label = "Filter by category",
 }: CategoryFilterProps) {
   const segmented = variant === "segmented";
+  const sticker = variant === "sticker";
   return (
     <div
       role="group"
@@ -41,9 +42,17 @@ export function CategoryFilter({
             onClick={() => onChange(opt.value)}
             className={cn(
               "inline-flex min-h-11 items-center gap-2.5 text-sm font-bold transition-colors duration-200 active:scale-97",
-              segmented ? "rounded-10 px-4.5" : "rounded-12 border-[1.5px] py-0 pr-2 pl-4.5",
+              sticker
+                ? "rounded-full border-2 border-ink px-4.5 transition-[background-color,color,box-shadow,translate]"
+                : segmented
+                  ? "rounded-10 px-4.5"
+                  : "rounded-12 border-[1.5px] py-0 pr-2 pl-4.5",
               segmented && (on ? "bg-brand text-white" : "bg-transparent text-body hover:bg-brand-50"),
-              !segmented && (on ? "border-brand bg-brand text-white" : "border-line-strong bg-white text-ink hover:bg-brand-100"),
+              variant === "pills" && (on ? "border-brand bg-brand text-white" : "border-line-strong bg-white text-ink hover:bg-brand-100"),
+              sticker &&
+                (on
+                  ? "-translate-y-0.5 bg-ink text-sun shadow-[3px_3px_0_var(--color-brand)]"
+                  : "bg-white text-ink hover:-translate-y-0.5 hover:shadow-[3px_3px_0_var(--color-ink)]"),
             )}
           >
             {opt.value === "all" ? allLabel : opt.label}
