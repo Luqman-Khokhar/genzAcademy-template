@@ -1,19 +1,25 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/layout/Brand";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { useHideOnScroll } from "@/hooks/useHideOnScroll";
 import { cn } from "@/lib/cn";
 
+/** `text` / `line` are the hover colours, taken from each target section's background. */
 const NAV = [
-  { href: "/courses", label: "Courses", key: "courses", icon: "book" },
-  { href: "/#about", label: "About", key: "about", icon: "users" },
-  { href: "/#facilities", label: "Facilities", key: "facilities", icon: "monitor" },
-  { href: "/#location", label: "Location", key: "location", icon: "pin" },
-] as const satisfies readonly { href: string; label: string; key: string; icon: IconName }[];
+  { href: "/courses", label: "Courses", key: "courses", icon: "book", text: "--color-accent", line: "--color-accent-300" },
+  { href: "/#about", label: "About", key: "about", icon: "users", text: "--color-brand", line: "--color-brand-400" },
+  { href: "/#facilities", label: "Facilities", key: "facilities", icon: "monitor", text: "--color-leaf", line: "--color-mint" },
+  { href: "/#location", label: "Location", key: "location", icon: "pin", text: "--color-brand-450", line: "--color-lilac-500" },
+] as const satisfies readonly { href: string; label: string; key: string; icon: IconName; text: string; line: string }[];
 
 const TABS = [...NAV, { href: "/#portal", label: "Diploma", key: "diploma", icon: "medal" }] as const;
+
+/** Small sticker pill: ink outline, hard shadow, lift on hover, press on click. */
+const PILL =
+  "inline-flex items-center gap-2 rounded-full border-2 border-ink text-sm font-extrabold text-ink no-underline shadow-[3px_3px_0_var(--color-ink)] transition-[translate,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:text-ink hover:shadow-[4px_4px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 
 interface SiteHeaderProps {
   /** Highlights the matching nav item. */
@@ -44,12 +50,13 @@ export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: 
           />
           <nav aria-label="Main" className="site-nav flex items-center justify-between gap-6 px-4 py-2.5 sm:px-5">
             <Brand className="site-brand" />
-            <div className="hidden items-center gap-7 text-15 font-semibold lg:flex">
+            <div className="hidden items-center gap-2 text-15 font-bold lg:flex">
               {NAV.map((item) => (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="navlink"
+                  className="navlink px-3.5 py-1.5"
+                  style={{ "--nav-text": `var(${item.text})`, "--nav-line": `var(${item.line})` } as CSSProperties}
                   aria-current={active === item.key ? "page" : undefined}
                 >
                   {item.label}
@@ -57,11 +64,11 @@ export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: 
               ))}
             </div>
             <div className="flex items-center gap-2.5">
-              <Link href="/#portal" className="btn-outline hidden rounded-10 px-4.5 py-3 text-sm lg:inline-flex">
+              <Link href="/#portal" className={cn(PILL, "hidden bg-white px-4 py-2.5 lg:inline-flex")}>
                 <Icon name="medal" />
                 Get your diploma
               </Link>
-              <Link href={enrollHref} className="btn-solid rounded-10 px-4 py-2.5 text-sm lg:px-5 lg:py-3">
+              <Link href={enrollHref} className={cn(PILL, "bg-sun px-4.5 py-2.5")}>
                 Enroll now
               </Link>
             </div>
@@ -84,8 +91,8 @@ export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: 
                   className={cn(
                     "flex flex-col items-center gap-1 rounded-14 px-1 py-2 text-11 font-bold no-underline transition-[background-color,color,transform] duration-200 active:scale-95",
                     current
-                      ? "bg-brand text-white hover:text-white"
-                      : "text-muted hover:bg-brand-100/70 hover:text-brand",
+                      ? "bg-ink text-sun hover:text-sun"
+                      : "text-ink/70 hover:bg-sun/40 hover:text-ink",
                   )}
                 >
                   <Icon name={tab.icon} size={20} />

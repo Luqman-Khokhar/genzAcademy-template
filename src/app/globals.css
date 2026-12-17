@@ -229,31 +229,21 @@
     @apply inline-flex size-10 items-center justify-center rounded-10 transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-brand-100;
   }
 
+  /* Header link: wavy yellow underline on hover; the current page sits on a small sun sticker. */
   .navlink {
-    @apply relative py-2.5 text-ink no-underline transition-colors duration-200 hover:text-accent;
+    @apply relative rounded-full border-2 border-transparent px-3.5 py-1.5 text-ink no-underline decoration-wavy decoration-2 underline-offset-[6px] transition-colors duration-200 hover:underline;
+    text-decoration-color: var(--nav-line, var(--color-sun));
   }
-  .navlink::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 4px;
-    height: 2.5px;
-    border-radius: 2px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transition: transform 0.3s var(--ease-out-soft);
-  }
-  .navlink:hover::after,
-  .navlink[aria-current="page"]::after {
-    transform: scaleX(1);
+  .navlink:hover {
+    color: var(--nav-text, var(--color-ink));
   }
   .navlink[aria-current="page"] {
-    @apply text-accent;
+    @apply border-ink bg-sun text-ink no-underline shadow-[2px_2px_0_var(--color-ink)];
   }
 
   /* Frosted glass surface for the floating header and mobile tab bar. */
   .glass {
-    @apply border border-white/60 bg-white/65 shadow-[0_10px_34px_-14px_var(--color-brand-400)] backdrop-blur-xl backdrop-saturate-150;
+    @apply border-2 border-ink bg-white/70 shadow-[4px_4px_0_var(--color-ink)] backdrop-blur-xl backdrop-saturate-150;
   }
   @supports not (backdrop-filter: blur(1px)) {
     .glass {
@@ -326,15 +316,11 @@
   .site-brand .text-muted {
     @apply text-lilac;
   }
-  .navlink:hover,
+  .navlink:hover {
+    color: var(--nav-line, var(--color-sun));
+  }
   .navlink[aria-current="page"] {
-    @apply text-sun;
-  }
-  .navlink::after {
-    background: var(--color-sun);
-  }
-  .btn-outline {
-    @apply border-brand-400 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand;
+    @apply text-ink;
   }
 }
 /* Dark heroes run under the header, so push their content down by its height. */
