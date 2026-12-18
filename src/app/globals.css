@@ -243,7 +243,7 @@
 
   /* Frosted glass surface for the floating header and mobile tab bar. */
   .glass {
-    @apply border-2 border-ink bg-white/70 shadow-[4px_4px_0_var(--color-ink)] backdrop-blur-xl backdrop-saturate-150;
+    @apply border-2 border-ink bg-white/80 shadow-[4px_4px_0_var(--color-ink)] backdrop-blur-md;
   }
   @supports not (backdrop-filter: blur(1px)) {
     .glass {
@@ -306,7 +306,7 @@
   transition-duration: 300ms;
 }
 .site-header[data-top] .glass {
-  @apply border-transparent bg-transparent shadow-none backdrop-blur-none backdrop-saturate-100;
+  @apply border-transparent bg-transparent shadow-none backdrop-blur-none;
 }
 .site-header[data-top][data-tone="dark"] {
   .site-brand,
@@ -407,6 +407,14 @@
   to { translate: -50% 0; }
 }
 .marquee-track { animation: marquee 28s linear infinite; }
+@keyframes badgeSpin {
+  to { rotate: 360deg; }
+}
+.spin-badge { animation: badgeSpin var(--spin, 18s) linear infinite; }
+/* Looping decorations stop while their section is off screen (see PauseOffscreen). */
+[data-offscreen] :is(.marquee-track, .spin-badge, .motion-float, .motion-pulse) {
+  animation-play-state: paused;
+}
 .dot-grid {
   background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 16%, transparent) 1.2px, transparent 1.2px);
   background-size: 22px 22px;

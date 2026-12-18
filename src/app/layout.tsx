@@ -14,13 +14,15 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 // Certificate faces: metric-compatible stand-ins for Cambria, Calibri and Bell MT.
-const caladea = Caladea({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-caladea", display: "swap" });
-const carlito = Carlito({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-carlito", display: "swap" });
+// Only the diploma preview uses these, so they are not preloaded on every page.
+const caladea = Caladea({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-caladea", display: "swap", preload: false });
+const carlito = Carlito({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-carlito", display: "swap", preload: false });
 const baskerville = Libre_Baskerville({
   subsets: ["latin"],
   weight: ["700"],
   variable: "--font-baskerville",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

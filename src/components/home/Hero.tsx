@@ -10,7 +10,7 @@ const PILL =
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-svh flex-col overflow-hidden bg-brand text-white">
+    <section id="top" data-pause-offscreen className="relative isolate flex min-h-svh flex-col overflow-hidden bg-brand text-white">
       <HeroBackdrop />
       <div className="relative mx-auto grid w-full max-w-310 flex-1 items-center gap-12 px-6 pt-10 pb-14 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-7">
@@ -46,7 +46,7 @@ export function Hero() {
         </div>
 
         <div aria-hidden="true" className="relative hidden h-105 lg:block">
-          <svg viewBox="0 0 120 120" className="absolute top-0 right-6 size-36 animate-[spin_18s_linear_infinite]">
+          <svg viewBox="0 0 120 120" className="absolute top-0 right-6 size-36 spin-badge">
             <circle cx="60" cy="60" r="58" className="fill-sun stroke-ink" strokeWidth="2.5" />
             <defs>
               <path id="hero-badge" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" />

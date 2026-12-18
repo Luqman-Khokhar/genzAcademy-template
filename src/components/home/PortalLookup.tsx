@@ -151,7 +151,7 @@ export function PortalLookup() {
           <svg
             aria-hidden="true"
             viewBox="0 0 120 120"
-            className="absolute -top-10 -right-6 size-24 animate-[spin_16s_linear_infinite] sm:-right-10 sm:size-28"
+            className="absolute -top-10 -right-6 size-24 spin-badge [--spin:16s] sm:-right-10 sm:size-28"
           >
             <circle cx="60" cy="60" r="58" className="fill-white stroke-ink" strokeWidth="2.5" />
             <defs>

@@ -22,7 +22,7 @@ function Ticker({ reverse = false }: { reverse?: boolean }) {
 /** Full-screen diploma lookup band; opens in and closes out with scroll like the about band. */
 export function PortalSection() {
   return (
-    <section id="portal" aria-labelledby="portal-h" className="inout-scope relative">
+    <section id="portal" aria-labelledby="portal-h" data-pause-offscreen className="inout-scope relative">
       <div className="inout-panel dot-grid relative flex min-h-svh flex-col justify-between overflow-hidden bg-sun text-ink">
         <Ticker />
         <div className="inout-content relative mx-auto flex w-full max-w-310 flex-wrap items-center gap-14 px-6 py-20 lg:py-24">

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import { Hero } from "@/components/home/Hero";
 import { CoursesSection } from "@/components/home/CoursesSection";
 import { About } from "@/components/home/About";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Location />
       </main>
       <SiteFooter />
+      <PauseOffscreen />
     </>
   );
 }
