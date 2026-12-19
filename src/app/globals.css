@@ -237,7 +237,7 @@
   .navlink:hover {
     color: var(--nav-text, var(--color-ink));
   }
-  .navlink[aria-current="page"] {
+  .navlink[aria-current] {
     @apply border-ink bg-sun text-ink no-underline shadow-[2px_2px_0_var(--color-ink)];
   }
 
@@ -319,7 +319,7 @@
   .navlink:hover {
     color: var(--nav-line, var(--color-sun));
   }
-  .navlink[aria-current="page"] {
+  .navlink[aria-current] {
     @apply text-ink;
   }
 }
@@ -402,10 +402,19 @@
   }
 }
 
+/* Swipe rows on phones: keep scrolling, hide the bar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Diploma portal: seamless ticker and dotted backdrop. */
 @keyframes marquee {
   to { translate: -50% 0; }
 }
+@keyframes swipeHint {
+  0%, 60%, 100% { translate: 0 0; }
+  30% { translate: 6px 0; }
+}
+.motion-swipe { display: inline-block; animation: swipeHint 1.8s ease-in-out infinite; }
 .marquee-track { animation: marquee 28s linear infinite; }
 @keyframes badgeSpin {
   to { rotate: 360deg; }
@@ -512,6 +521,20 @@
   }
   .inout-scope[data-inout="enter"] .inout-panel { animation-name: inoutPanelIn; }
   .inout-scope[data-inout="enter"] .inout-content { animation-name: inoutContentIn; }
+  /* Phones: bands are taller than the screen, so only animate the way in and keep content fully
+     visible while it is being read and scrolled. */
+  @media (width < 64rem) {
+    .inout-panel,
+    .inout-scope[data-inout="enter"] .inout-panel {
+      animation-name: inoutPanelIn;
+      animation-range: entry 0% entry 70%;
+    }
+    .inout-content,
+    .inout-scope[data-inout="enter"] .inout-content {
+      animation-name: inoutContentIn;
+      animation-range: entry 0% entry 45%;
+    }
+  }
   .reveal {
     animation: reveal linear both;
     animation-timeline: view();

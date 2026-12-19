@@ -19,12 +19,12 @@ export function CoursesPreview({ courses, header }: { courses: CourseDTO[]; head
         <CategoryFilter value={filter} onChange={setFilter} allLabel="All courses" label="Filter courses" variant="sticker" />
       </div>
       {shown.length > 0 ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-6">
+        <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-1 pb-3 md:mx-0 md:grid md:grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] md:gap-6 md:overflow-visible md:p-0">
           {shown.map((course, i) => (
             <CourseCard
               key={course.id}
               course={course}
-              className="animate-pop-in"
+              className="w-[84%] max-w-80 shrink-0 animate-pop-in snap-start md:w-auto md:max-w-none"
               style={{ animationDelay: `${i * 50}ms` }}
             />
           ))}
@@ -32,6 +32,11 @@ export function CoursesPreview({ courses, header }: { courses: CourseDTO[]; head
       ) : (
         <p className="brutal m-0 rounded-20 bg-white p-10 text-center font-semibold text-ink">
           No courses in this category yet. Ask us on WhatsApp — we may be starting one soon.
+        </p>
+      )}
+      {shown.length > 1 && (
+        <p className="-mt-4 flex items-center gap-2 text-13 font-bold text-ink/60 md:hidden" aria-hidden="true">
+          Swipe for more <span className="motion-swipe">→</span>
         </p>
       )}
     </>

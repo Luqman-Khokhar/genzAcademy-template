@@ -30,7 +30,11 @@ export function CategoryFilter({
     <div
       role="group"
       aria-label={label}
-      className={cn("flex flex-wrap gap-2", segmented && "rounded-14 border border-line bg-white p-1.5")}
+      className={cn(
+        "flex flex-wrap gap-2",
+        segmented && "rounded-14 border border-line bg-white p-1.5",
+        sticker && "no-scrollbar max-md:-mx-6 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-6 max-md:py-1.5",
+      )}
     >
       {CATEGORY_FILTERS.map((opt) => {
         const on = value === opt.value;
@@ -43,7 +47,7 @@ export function CategoryFilter({
             className={cn(
               "inline-flex min-h-11 items-center gap-2.5 text-sm font-bold transition-colors duration-200 active:scale-97",
               sticker
-                ? "rounded-full border-2 border-ink px-4.5 transition-[background-color,color,box-shadow,translate]"
+                ? "shrink-0 rounded-full border-2 border-ink px-4.5 whitespace-nowrap transition-[background-color,color,box-shadow,translate]"
                 : segmented
                   ? "rounded-10 px-4.5"
                   : "rounded-12 border-[1.5px] py-0 pr-2 pl-4.5",

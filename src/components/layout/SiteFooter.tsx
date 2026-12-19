@@ -6,7 +6,7 @@ const YEAR = 2026;
 /** Full footer used on the home page, in the sticker style of the home sections. */
 export function SiteFooter() {
   const linkClass =
-    "self-start text-lilac no-underline decoration-sun decoration-wavy decoration-2 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline";
+    "inline-flex min-h-11 items-center self-start text-lilac no-underline decoration-sun decoration-wavy decoration-2 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline";
   const headingClass = "mb-1 text-12 font-extrabold tracking-[0.1em] text-sun uppercase";
   return (
     <footer className="overflow-hidden bg-ink text-lilac">
@@ -41,19 +41,19 @@ export function SiteFooter() {
             <span className="text-lg font-extrabold text-white">{site.name}</span>
             <span className="max-w-75 text-sm leading-relaxed">{site.tagline}</span>
           </div>
-          <nav aria-label="Explore" className="flex flex-col gap-2.5 text-15">
+          <nav aria-label="Explore" className="flex flex-col text-15">
             <span className={headingClass}>Explore</span>
             <Link href="/courses" className={linkClass}>Courses</Link>
             <Link href="/#about" className={linkClass}>About</Link>
             <Link href="/#facilities" className={linkClass}>Facilities</Link>
           </nav>
-          <nav aria-label="Students" className="flex flex-col gap-2.5 text-15">
+          <nav aria-label="Students" className="flex flex-col text-15">
             <span className={headingClass}>Students</span>
             <Link href="/diploma" className={linkClass}>Diploma portal</Link>
             <Link href="/#contact" className={linkClass}>Admissions</Link>
             <Link href="/admin/login" className={linkClass}>Staff login</Link>
           </nav>
-          <div className="col-span-2 flex flex-col gap-2.5 text-15 lg:col-span-1">
+          <div className="col-span-2 flex flex-col text-15 lg:col-span-1">
             <span className={headingClass}>Say hi</span>
             <a href={`tel:${site.phone.tel}`} className={linkClass}>{site.phone.international}</a>
             <a href={`mailto:${site.email}`} className={`${linkClass} [overflow-wrap:anywhere]`}>{site.email}</a>

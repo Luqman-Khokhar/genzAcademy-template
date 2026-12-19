@@ -8,7 +8,7 @@ export async function CoursesSection() {
 
   return (
     <section id="courses" aria-labelledby="courses-h" className="inout-scope relative">
-      <div className="inout-panel dot-grid flex min-h-svh items-center bg-accent-50 py-24 text-ink lg:py-28">
+      <div className="inout-panel dot-grid flex min-h-svh items-center bg-accent-50 py-16 sm:py-24 text-ink lg:py-28">
         <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-10 px-6">
           <CoursesPreview
             courses={courses}

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/layout/Brand";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -29,8 +29,43 @@ interface SiteHeaderProps {
   tone?: "dark" | "light";
 }
 
+/** Home-page section id for each nav key, used to highlight the section currently on screen. */
+const SECTION_IDS: Record<(typeof TABS)[number]["key"], string> = {
+  courses: "courses",
+  about: "about",
+  facilities: "facilities",
+  location: "location",
+  diploma: "portal",
+};
+
+/** Key of the home-page section crossing the middle of the screen, or undefined on other pages. */
+function useSectionSpy() {
+  const [current, setCurrent] = useState<(typeof TABS)[number]["key"]>();
+  useEffect(() => {
+    const entries = Object.entries(SECTION_IDS)
+      .map(([key, id]) => [key, document.getElementById(id)] as const)
+      .filter((e): e is readonly [string, HTMLElement] => e[1] !== null);
+    if (!entries.length) return;
+    const io = new IntersectionObserver(
+      (changes) => {
+        for (const c of changes) {
+          const key = entries.find(([, el]) => el === c.target)?.[0] as (typeof TABS)[number]["key"] | undefined;
+          if (c.isIntersecting) setCurrent(key);
+          else setCurrent((k) => (k === key ? undefined : k));
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    entries.forEach(([, el]) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return current;
+}
+
 export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: SiteHeaderProps) {
   const { hidden, atTop } = useHideOnScroll();
+  const spied = useSectionSpy();
+  const current = active ?? spied;
 
   return (
     <>
@@ -57,18 +92,18 @@ export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: 
                   href={item.href}
                   className="navlink px-3.5 py-1.5"
                   style={{ "--nav-text": `var(${item.text})`, "--nav-line": `var(${item.line})` } as CSSProperties}
-                  aria-current={active === item.key ? "page" : undefined}
+                  aria-current={current === item.key ? (active ? "page" : "location") : undefined}
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
             <div className="flex items-center gap-2.5">
-              <Link href="/#portal" className={cn(PILL, "hidden bg-white px-4 py-2.5 lg:inline-flex")}>
+              <Link href="/#portal" className={cn(PILL, "bg-white px-4 py-2.5 max-lg:hidden")}>
                 <Icon name="medal" />
                 Get your diploma
               </Link>
-              <Link href={enrollHref} className={cn(PILL, "bg-sun px-4.5 py-2.5")}>
+              <Link href={enrollHref} className={cn(PILL, "bg-sun px-4.5 py-2.5 whitespace-nowrap")}>
                 Enroll now
               </Link>
             </div>
@@ -82,15 +117,15 @@ export function SiteHeader({ active, enrollHref = "/#contact", tone = "dark" }: 
       >
         <ul className="glass mx-auto grid max-w-md grid-cols-5 rounded-20 p-1.5">
           {TABS.map((tab) => {
-            const current = active === tab.key;
+            const on = current === tab.key;
             return (
               <li key={tab.key}>
                 <Link
                   href={tab.href}
-                  aria-current={current ? "page" : undefined}
+                  aria-current={on ? (active ? "page" : "location") : undefined}
                   className={cn(
                     "flex flex-col items-center gap-1 rounded-14 px-1 py-2 text-11 font-bold no-underline transition-[background-color,color,transform] duration-200 active:scale-95",
-                    current
+                    on
                       ? "bg-ink text-sun hover:text-sun"
                       : "text-ink/70 hover:bg-sun/40 hover:text-ink",
                   )}

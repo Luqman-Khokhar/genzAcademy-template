@@ -74,6 +74,7 @@ export function FacilitiesTour() {
   const [cycle, setCycle] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
   const paused = !inView || keyboardFocus;
 
   useEffect(() => {
@@ -106,6 +107,13 @@ export function FacilitiesTour() {
     e.preventDefault();
   };
 
+  useEffect(() => {
+    const list = listRef.current;
+    const tab = tabs.current[active];
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - 6, behavior: "smooth" });
+  }, [active]);
+
   const f = FACILITIES[active]!;
 
   return (
@@ -116,11 +124,12 @@ export function FacilitiesTour() {
       className="brutal flex flex-wrap gap-3.5 rounded-24 bg-white p-3.5 shadow-[8px_8px_0_var(--color-ink)]"
     >
       <div
+        ref={listRef}
         role="tablist"
         aria-label="Facilities"
         aria-orientation="vertical"
         onKeyDown={onKeyDown}
-        className="flex flex-[1_1_300px] flex-col gap-1.5 p-1.5"
+        className="no-scrollbar flex w-full snap-x gap-1.5 overflow-x-auto p-1.5 lg:w-auto lg:flex-[1_1_300px] lg:flex-col lg:overflow-visible"
       >
         {FACILITIES.map((item, i) => {
           const on = i === active;
@@ -138,7 +147,7 @@ export function FacilitiesTour() {
               tabIndex={on ? 0 : -1}
               onClick={() => select(i)}
               className={cn(
-                "relative flex w-full items-center gap-3.5 rounded-16 border-2 px-4.5 pt-4 pb-5 text-left text-ink transition-[background-color,border-color,box-shadow,transform] duration-200",
+                "relative flex shrink-0 snap-start items-center gap-3 rounded-16 border-2 px-3.5 pt-3 pb-4 text-left text-ink transition-[background-color,border-color,box-shadow,transform] duration-200 lg:w-full lg:gap-3.5 lg:px-4.5 lg:pt-4 lg:pb-5",
                 on
                   ? cn("-rotate-1 border-ink shadow-[4px_4px_0_var(--color-ink)]", item.theme.panel)
                   : "border-transparent bg-transparent hover:border-ink hover:bg-canvas",
@@ -153,8 +162,8 @@ export function FacilitiesTour() {
                 0{i + 1}
               </span>
               <span className="flex flex-1 flex-col gap-0.5">
-                <span className="text-base font-extrabold">{item.title}</span>
-                <span className={cn("text-13 font-medium", on ? "text-ink/75" : "text-muted")}>{item.sub}</span>
+                <span className="text-15 font-extrabold whitespace-nowrap lg:text-base lg:whitespace-normal">{item.title}</span>
+                <span className={cn("hidden text-13 font-medium lg:block", on ? "text-ink/75" : "text-muted")}>{item.sub}</span>
               </span>
               {on && (
                 <span aria-hidden="true" className="absolute inset-x-4.5 bottom-2 h-1 overflow-hidden rounded-full bg-ink/15">

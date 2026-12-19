@@ -95,7 +95,7 @@ export function PortalLookup() {
                 key={s.id}
                 type="button"
                 onClick={() => tryId(s.id)}
-                className="min-h-8.5 rounded-full border-2 border-ink bg-white px-3 text-13 font-extrabold text-ink transition-[background-color,transform] duration-150 hover:-rotate-2 hover:bg-sun active:scale-95"
+                className="min-h-11 rounded-full border-2 border-ink bg-white px-3.5 text-13 font-extrabold text-ink transition-[background-color,transform] duration-150 hover:-rotate-2 hover:bg-sun active:scale-95"
               >
                 {s.label}
               </button>

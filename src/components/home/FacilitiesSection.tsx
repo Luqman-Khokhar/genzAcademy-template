@@ -4,7 +4,7 @@ import { FacilitiesTour } from "@/components/home/FacilitiesTour";
 export function FacilitiesSection() {
   return (
     <section id="facilities" aria-labelledby="facilities-h" className="inout-scope relative">
-      <div className="inout-panel dot-grid flex min-h-svh items-center bg-mint py-24 text-ink lg:py-28">
+      <div className="inout-panel dot-grid flex min-h-svh items-center bg-mint py-16 sm:py-24 text-ink lg:py-28">
         <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-10 px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex max-w-170 flex-col gap-5">

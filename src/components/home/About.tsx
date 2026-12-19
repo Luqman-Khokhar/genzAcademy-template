@@ -44,7 +44,7 @@ function FounderCard({ founder, tilt }: { founder: (typeof site.founders)[number
 export function About() {
   return (
     <section id="about" aria-labelledby="about-h" className="inout-scope relative">
-      <div className="inout-panel dot-grid-light flex min-h-svh items-center bg-brand py-24 text-white lg:py-28">
+      <div className="inout-panel dot-grid-light flex min-h-svh items-center bg-brand py-16 sm:py-24 text-white lg:py-28">
         <div className="inout-content mx-auto flex w-full max-w-310 flex-col gap-16 px-6">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div className="parallax flex items-start justify-center gap-5 [--parallax:24px] sm:gap-8 lg:justify-start">
@@ -80,11 +80,11 @@ export function About() {
             </div>
           </div>
 
-          <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="no-scrollbar -mx-6 m-0 flex list-none snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-4">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
-                className={`brutal brutal-press flex flex-col gap-2 rounded-18 p-5 text-ink ${v.tone} ${v.tilt}`}
+                className={`brutal brutal-press flex w-[72%] shrink-0 snap-start flex-col gap-2 rounded-18 p-5 text-ink sm:w-auto ${v.tone} ${v.tilt}`}
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-full bg-ink text-12 font-extrabold text-sun tabular-nums">
