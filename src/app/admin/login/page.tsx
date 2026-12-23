@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { Icon } from "@/components/ui/Icon";
+import { env } from "@/lib/env";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default function LoginPage() {
 
       <main className="relative flex flex-[1_1_460px] items-center justify-center px-6 py-12">
         <Suspense fallback={<div className="skeleton h-110 w-full max-w-105 rounded-24" />}>
-          <LoginForm />
+          <LoginForm demo={env.demo} />
         </Suspense>
       </main>
     </div>

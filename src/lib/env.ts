@@ -29,6 +29,11 @@ export const env = {
   get sessionSecret(): string {
     return sessionSecret();
   },
+  /** Public demo: the sign-in form is pre-filled and the password cannot be changed. */
+  get demo(): { email: string; password: string } | null {
+    if (process.env.DEMO_MODE?.trim() !== "true") return null;
+    return { email: process.env.ADMIN_EMAIL?.trim() ?? "", password: process.env.ADMIN_PASSWORD ?? "" };
+  },
   /** Cloudflare R2 (S3-compatible). Null when any value is missing. */
   get r2(): { accountId: string; accessKeyId: string; secretAccessKey: string; bucket: string } | null {
     const accountId = process.env.R2_ACCOUNT_ID?.trim();

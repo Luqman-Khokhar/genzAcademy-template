@@ -7,7 +7,7 @@ import { loginAction, type LoginState } from "@/lib/actions/auth";
 import { useAppDispatch } from "@/store/hooks";
 import { showToast } from "@/store/uiSlice";
 
-export function LoginForm() {
+export function LoginForm({ demo }: { demo: { email: string; password: string } | null }) {
   const params = useSearchParams();
   const [state, formAction, pending] = useActionState<LoginState, FormData>(loginAction, undefined);
   const [showPw, setShowPw] = useState(false);
@@ -33,7 +33,7 @@ export function LoginForm() {
         <h2 id="signin-h" className="m-0 text-26 font-extrabold text-brand">
           Sign in
         </h2>
-        <p className="m-0 text-15 text-muted">For teachers and admins only.</p>
+        <p className="m-0 text-15 text-muted">{demo ? "Demo account is filled in. Just press Sign in." : "For teachers and admins only."}</p>
       </div>
 
       {state?.error && (
@@ -53,7 +53,7 @@ export function LoginForm() {
           type="email"
           autoComplete="username"
           placeholder="name@example.com"
-          defaultValue={state?.email}
+          defaultValue={state?.email ?? demo?.email}
           required
           aria-invalid={!!emailError}
           aria-describedby={emailError ? "em-err" : undefined}
@@ -79,6 +79,7 @@ export function LoginForm() {
             name="password"
             type={showPw ? "text" : "password"}
             autoComplete="current-password"
+            defaultValue={demo?.password}
             required
             aria-invalid={!!passwordError}
             aria-describedby={passwordError ? "pw-err" : undefined}
