@@ -3,6 +3,7 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { connectDB } from "@/lib/db";
+import { env } from "@/lib/env";
 import { Admin } from "@/lib/models/Admin";
 import { createSession, destroySession, requireAdmin } from "@/lib/auth/session";
 import { fieldErrors, loginSchema, passwordChangeSchema } from "@/lib/validation/schemas";
@@ -54,6 +55,7 @@ export async function changePasswordAction(input: {
   confirm: string;
 }): Promise<ActionResult> {
   const user = await requireAdmin();
+  if (env.demo) return { ok: false, error: "Password changes are turned off in the demo." };
   const parsed = passwordChangeSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: "Check the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
