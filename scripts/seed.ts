@@ -90,12 +90,26 @@ const defaultFaqs = [
 const diplomas = [
   { regNo: "1200-142", studentName: "Ayesha Siddiqui", fatherName: "Muhammad Siddiqui", course: "Information Technology", duration: "1 Year", grade: "A+", obtainedMarks: 455, totalMarks: 500, issuedAt: new Date(Date.UTC(2026, 9, 15)) },
   { regNo: "1200-087", studentName: "Hamza Ali", fatherName: "Ali Raza", course: "Web Development", duration: "6 Months", grade: "A", obtainedMarks: 420, totalMarks: 500, issuedAt: new Date(Date.UTC(2026, 8, 2)) },
+  ...[
+    ["Bilal Ahmed", "Ahmed Khan"], ["Sana Tariq", "Tariq Mehmood"], ["Usama Javed", "Javed Iqbal"], ["Hira Nadeem", "Nadeem Akhtar"],
+    ["Fahad Raza", "Raza Hussain"], ["Maryam Aslam", "Muhammad Aslam"], ["Zain Abbas", "Abbas Ali"], ["Iqra Shahid", "Shahid Anwar"],
+  ].map(([studentName, fatherName], i) => ({
+    regNo: `1200-${201 + i}`, studentName, fatherName, course: ["Information Technology", "Web Development"][i % 2], duration: i % 2 ? "6 Months" : "1 Year",
+    grade: ["A+", "A", "B+"][i % 3], obtainedMarks: 380 + i * 12, totalMarks: 500, issuedAt: new Date(Date.UTC(2026, 9, 1 + i)),
+  })),
 ];
 
 async function main() {
   await mongoose.connect(MONGODB_URI);
   console.log(`Connected to ${MONGODB_URI.replace(/\/\/.*@/, "//***@")}`);
   await Promise.all([Course.syncIndexes(), Diploma.syncIndexes(), Admin.syncIndexes()]);
+
+  // `npm run seed -- --reset` wipes and reseeds a demo database that visitors have edited.
+  if (process.argv.includes("--reset")) {
+    if (process.env.DEMO_MODE !== "true") throw new Error("--reset only runs with DEMO_MODE=true");
+    await Promise.all([Course.deleteMany({}), Diploma.deleteMany({}), Admin.deleteMany({})]);
+    console.log("Demo data cleared");
+  }
 
   let added = 0;
   for (const [i, c] of courses.entries()) {
