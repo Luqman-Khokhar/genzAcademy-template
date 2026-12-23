@@ -4,6 +4,20 @@ Public website, diploma verification portal and admin panel for GenZ Academy, Yo
 
 **Stack:** Next.js 16 (App Router, Cache Components, Turbopack) · React 19 · TypeScript · Tailwind CSS 4 · MongoDB (Mongoose) · Redux Toolkit · Zod · jose (JWT sessions) · ExcelJS · pdf-lib
 
+## Screenshots
+
+![Home](docs/screenshots/home.webp)
+
+| Courses | Course detail |
+| --- | --- |
+| ![Courses](docs/screenshots/courses.webp) | ![Course detail](docs/screenshots/course-detail.webp) |
+| **Diploma portal** | **Admin sign in (demo mode)** |
+| ![Diploma portal](docs/screenshots/diploma.webp) | ![Admin sign in](docs/screenshots/admin-login.webp) |
+| **Admin courses** | **Admin diploma import** |
+| ![Admin courses](docs/screenshots/admin-courses.webp) | ![Diploma import](docs/screenshots/admin-diplomas.webp) |
+
+<img src="docs/screenshots/mobile-home.webp" alt="Mobile home" width="240">
+
 ## Features
 
 - **Home** — hero, highlights, filterable course preview, about, auto-advancing facilities tour, live diploma lookup, location and contact.
