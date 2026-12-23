@@ -25,7 +25,7 @@ npm run dev      # http://localhost:3000
 
 ### Environment
 
-Create `.env.local` (git-ignored):
+Copy `env.example` to `.env.local` (git-ignored):
 
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
