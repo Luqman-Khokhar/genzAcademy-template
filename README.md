@@ -37,6 +37,12 @@ Copy `env.example` to `.env.local` (git-ignored):
 
 Generate a secret: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`
 
+## Demo mode
+
+For a public test site, set `DEMO_MODE=true` with `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then run `npm run seed`. The sign-in form is pre-filled and the password cannot be changed. Anyone can read that password, so use a throwaway one and a separate database.
+
+Visitors can edit demo data. Restore it with `npm run seed -- --reset`.
+
 ## Scripts
 
 | Script | What it does |
