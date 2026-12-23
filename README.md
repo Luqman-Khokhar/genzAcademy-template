@@ -4,6 +4,11 @@ Public website, diploma verification portal and admin panel for GenZ Academy, Yo
 
 **Stack:** Next.js 16 (App Router, Cache Components, Turbopack) · React 19 · TypeScript · Tailwind CSS 4 · MongoDB (Mongoose) · Redux Toolkit · Zod · jose (JWT sessions) · ExcelJS · pdf-lib
 
+## Live demo
+
+- Website: https://genzacademy-template.vercel.app
+- Admin panel: https://genzacademy-template.vercel.app/admin/login (sign-in is pre-filled, just press **Sign in**)
+
 ## Screenshots
 
 ![Home](docs/screenshots/home.webp)
